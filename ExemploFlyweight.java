@@ -1,14 +1,8 @@
 import java.util.HashMap;
 import java.util.Map;
 
-/**
- * PADRÃO FLYWEIGHT - EXEMPLO SIMPLIFICADO
- * Este arquivo contém todas as classes necessárias para demonstrar o padrão.
- */
-
-// 1. O FLYWEIGHT (CONCRETO)
-// Esta classe armazena o ESTADO INTRÍNSECO (a cor).
-// É o objeto que será compartilhado.
+// Classe FLYWEIGH
+// Armazena o ESTADO INTRÍNSECO (a cor).
 class LapisDeCor {
     private final String cor; // Estado Intrínseco: imutável e compartilhado
 
@@ -23,7 +17,7 @@ class LapisDeCor {
     }
 }
 
-// 2. A FÁBRICA (FLYWEIGHT FACTORY)
+// Fabrica FlyWeigh (PAI)
 // Gerencia o estoque de lápis para garantir que não criemos objetos repetidos.
 class FabricaDeLapis {
     // O "Estoque" (Pool) de objetos já criados
@@ -43,26 +37,25 @@ class FabricaDeLapis {
     }
 }
 
-// 3. O CLIENTE (MAIN)
-// Onde a mágica acontece e o cenário é montado.
+// Main (Cliente)
 public class ExemploFlyweight {
     public static void main(String[] args) {
         System.out.println("=== INÍCIO DA DEMONSTRAÇÃO FLYWEIGHT ===\n");
 
-        // --- Ação 1: Filho 1 desenha um Sol ---
+        // Ação 1: Filho 1 desenha um Sol
         LapisDeCor lapis1 = FabricaDeLapis.getLapis("Amarelo");
         lapis1.desenhar("Sol", 100, 100);
 
-        // --- Ação 2: Filho 2 desenha uma Estrela ---
+        // Ação 2: Filho 2 desenha uma Estrela
         // Note que ele pede "Amarelo" também. A fábrica não criará um novo objeto!
         LapisDeCor lapis2 = FabricaDeLapis.getLapis("Amarelo");
         lapis2.desenhar("Estrela", 200, 150);
 
-        // --- Ação 3: Filho 1 desenha o Mar ---
+        // Ação 3: Filho 1 desenha o Mar
         LapisDeCor lapis3 = FabricaDeLapis.getLapis("Azul");
         lapis3.desenhar("Mar", 0, 500);
 
-        // --- Ação 4: Filho 2 desenha o Céu ---
+        // Ação 4: Filho 2 desenha o Céu
         // Pede "Azul" novamente. O objeto será reutilizado.
         LapisDeCor lapis4 = FabricaDeLapis.getLapis("Azul");
         lapis4.desenhar("Céu", 0, 0);
